@@ -14,7 +14,9 @@
  * Constants — single source of truth for legal facts
  * ──────────────────────────────────────────────────────────────── */
 const LEGAL_ENTITY = {
-  name: '771AGENCY Inc.',
+  name: 'Aesthetics Records Inc.',
+  tradeName: '771Agency',
+  relationship: '771Agency is a division of Aesthetics Records Inc.',
   corpNumber: '1663235-1',
   businessNumber: '790244560RC0001',
   status: 'Active',
@@ -26,8 +28,8 @@ const LEGAL_ENTITY = {
   },
   incorporatedUnder: 'Canada Business Corporations Act',
   registryUrl: 'https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html',
-  contactEmail: 'nico@771agency.com',
-  lastUpdated: 'April 24, 2026',
+  contactEmail: 'nico@aestheticsrec.com',
+  lastUpdated: 'April 26, 2026',
 };
 
 const LEGAL_COLORS = {
@@ -130,7 +132,8 @@ function TrustHero({ mobile }) {
             maxWidth: '620px',
             margin: '0 auto',
           }}>
-            771Agency Inc. is legally incorporated under the <em>Canada Business Corporations Act</em>.
+            771Agency is a division of <strong style={{ color: LEGAL_COLORS.ink, fontWeight: 600 }}>Aesthetics Records Inc.</strong>,
+            legally incorporated under the <em>Canada Business Corporations Act</em>.
             Every fact on this page can be verified in the federal registry of Corporations Canada in under ten seconds.
           </p>
         </FadeIn>
@@ -411,7 +414,7 @@ function Exhibit({ mobile }) {
             }}>
               <img
                 src="https://aesthetics-media.b-cdn.net/screenshoteasy%20-%202026-04-24T001734.370.png"
-                alt="771Agency Inc. — Corporations Canada federal registry"
+                alt="Aesthetics Records Inc. — Corporations Canada federal registry"
                 loading="eager"
                 decoding="async"
                 style={{
@@ -737,6 +740,10 @@ function DocLegalNotice({ mobile }) {
   return (
     <DocWrapper title="Legal Notice" mobile={mobile}>
       <DocP>
+        <strong style={{ color: LEGAL_COLORS.ink, fontWeight: 600 }}>771Agency</strong> is a
+        division of <strong style={{ color: LEGAL_COLORS.ink, fontWeight: 600 }}>{LEGAL_ENTITY.name}</strong>,
+        a federally incorporated Canadian corporation. All legal obligations,
+        contracts and liabilities arising from the use of this website are held by {LEGAL_ENTITY.name}.
         The following information is published in accordance with Canadian federal corporate
         law and applicable consumer-protection disclosure requirements.
       </DocP>
@@ -744,6 +751,7 @@ function DocLegalNotice({ mobile }) {
       <DocH3>Publisher of the website</DocH3>
       <div style={{ margin: '0 0 28px', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
         <DocKV k="Legal name"           v={LEGAL_ENTITY.name} />
+        <DocKV k="Operating as"         v={`${LEGAL_ENTITY.tradeName} (a division of ${LEGAL_ENTITY.name})`} />
         <DocKV k="Legal form"           v="Corporation incorporated under the Canada Business Corporations Act (R.S.C., 1985, c. C-44)" />
         <DocKV k="Corporation number"   v={LEGAL_ENTITY.corpNumber} />
         <DocKV k="Business number"      v={LEGAL_ENTITY.businessNumber} />
@@ -834,6 +842,7 @@ function DocPrivacy({ mobile }) {
         (Corporation Number {LEGAL_ENTITY.corpNumber}; CRA Business Number
         {` ${LEGAL_ENTITY.businessNumber}`}), with registered office at{' '}
         {LEGAL_ENTITY.address.line1}, {LEGAL_ENTITY.address.line2}, {LEGAL_ENTITY.address.country}.
+        771Agency is a division of {LEGAL_ENTITY.name} and operates under that legal entity.
       </DocP>
       <DocP>
         Questions about this policy, requests for access, correction, or deletion of your data

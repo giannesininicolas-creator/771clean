@@ -36,7 +36,7 @@ function Hero({ onSelect }) {
         position: 'relative', zIndex: 1,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: mobile ? '36px' : '48px' }}>
-          <img src="assets/logo-sphere.png" alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+          <img src="https://aesthetics-media.b-cdn.net/ChatGPT%20Image%2026%20avr.%202026%2C%2013_35_50.png" alt="" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
           <span style={{ color: '#A3A3A3', fontSize: '11px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', fontFamily: "'JetBrains Mono', monospace" }}>771Agency</span>
         </div>
 

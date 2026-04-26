@@ -41,7 +41,7 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
           display: 'flex', alignItems: 'center', gap: '10px',
           textDecoration: 'none', cursor: 'pointer',
         }}>
-          <img src="assets/logo-sphere.png" alt="771Agency"
+          <img src="https://aesthetics-media.b-cdn.net/ChatGPT%20Image%2026%20avr.%202026%2C%2013_35_50.png" alt="771Agency"
             style={{ width: '30px', height: '30px', objectFit: 'contain', transition: 'transform 300ms' }}
             onMouseEnter={e => e.target.style.transform = 'scale(1.06)'}
             onMouseLeave={e => e.target.style.transform = 'scale(1)'}

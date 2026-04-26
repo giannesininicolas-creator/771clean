@@ -590,7 +590,7 @@ function Footer({ mobile }) {
         flexDirection: mobile ? 'column' : 'row',
       }}>
         <a href="index.html" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-          <img src="assets/logo-sphere.png" alt="" style={{ width: '26px', height: '26px', objectFit: 'contain' }} />
+          <img src="https://aesthetics-media.b-cdn.net/ChatGPT%20Image%2026%20avr.%202026%2C%2013_35_50.png" alt="" style={{ width: '26px', height: '26px', objectFit: 'contain' }} />
           <div>
             <div style={{ color: '#FFFFFF', fontSize: '13px', fontWeight: 700, letterSpacing: '-0.02em' }}>771Agency</div>
             <div style={{ color: '#A3A3A3', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace" }}>@771agency</div>
