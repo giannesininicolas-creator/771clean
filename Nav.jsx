@@ -89,7 +89,7 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               </a>
             ))}
             <a href={getStartedHref} style={{
-              background: '#FFFFFF', color: '#FFFFFF',
+              background: '#FFFFFF', color: '#000000',
               padding: '9px 22px', borderRadius: '10px',
               fontSize: '13px', fontWeight: 600, textDecoration: 'none',
               transition: 'background 200ms, box-shadow 200ms',
@@ -125,7 +125,7 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               }}>{item.label}</a>
           ))}
           <a href={getStartedHref} onClick={() => setMenuOpen(false)} style={{
-            background: '#FFFFFF', color: '#FFFFFF',
+            background: '#FFFFFF', color: '#000000',
             padding: '14px', borderRadius: '10px', marginTop: '12px',
             fontSize: '14px', fontWeight: 600, textDecoration: 'none',
             textAlign: 'center', letterSpacing: '-0.015em',
