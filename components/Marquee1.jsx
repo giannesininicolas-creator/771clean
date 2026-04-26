@@ -224,9 +224,9 @@ function ArtistsMarquee() {
             color: '#FFFFFF', margin: '0 0 18px', textWrap: 'balance',
           }}>
             Artists see the{' '}
-            <span style={{ background: 'linear-gradient(135deg, #A78BFA 0%, #7C3AED 50%, #C084FC 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>difference</span>
+            <span style={{ background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>difference</span>
           </h2>
-          <div style={{ width: 40, height: 2, background: '#7C3AED', margin: '0 auto 18px', borderRadius: 1 }} />
+          <div style={{ width: 40, height: 2, background: '#FFFFFF', margin: '0 auto 18px', borderRadius: 1 }} />
           <p style={{ color: '#A1A1B3', fontSize: mobile ? 18 : 26, fontWeight: 500, letterSpacing: '-0.02em', fontStyle: 'italic' }}>
             You will, too.
           </p>

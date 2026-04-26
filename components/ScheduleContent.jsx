@@ -103,7 +103,7 @@ function ScheduleTimeline({ mobile }) {
           }}>
             Everything in motion<br/>
             <span style={{
-              background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 55%, #E7C8FF 100%)',
+              background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>before the first stream.</span>
           </h2>
@@ -217,7 +217,7 @@ function ScheduleTimeline({ mobile }) {
                   {m.title}
                 </div>
                 <div style={{
-                  color: m.highlight ? '#E7C8FF' : '#A1A1B3',
+                  color: m.highlight ? '#FFFFFF' : '#A1A1B3',
                   fontSize: '12px',
                   lineHeight: 1.55,
                   letterSpacing: '-0.005em',
@@ -291,7 +291,7 @@ function ScheduleTimeline({ mobile }) {
                 {m.title}
               </div>
               <div style={{
-                color: m.highlight ? '#E7C8FF' : '#A1A1B3',
+                color: m.highlight ? '#FFFFFF' : '#A1A1B3',
                 fontSize: '14px',
                 lineHeight: 1.55,
                 letterSpacing: '-0.005em',
@@ -404,7 +404,7 @@ function WindowStat({ mobile }) {
               fontSize: mobile ? '72px' : 'clamp(80px,9vw,128px)',
               fontWeight: 800, letterSpacing: '-0.055em',
               lineHeight: 0.95,
-              background: 'linear-gradient(135deg, #FFFFFF 0%, #E7C8FF 100%)',
+              background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
               marginBottom: '8px',
               fontFeatureSettings: '"tnum" 1',
@@ -440,7 +440,7 @@ function WindowStat({ mobile }) {
                     marginBottom: '6px',
                   }}>{x.k}</div>
                   <div style={{
-                    color: x.highlight ? '#E7C8FF' : '#A1A1B3',
+                    color: x.highlight ? '#FFFFFF' : '#A1A1B3',
                     fontSize: '14px', fontWeight: 700,
                     letterSpacing: '-0.015em',
                   }}>{x.v}</div>
@@ -746,7 +746,7 @@ function ScheduleCta({ mobile }) {
                       ? '1px solid rgba(163,163,163,0.35)'
                       : '1px solid rgba(255,255,255,0.06)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: isActive ? '#E7C8FF' : '#A1A1B3',
+                    color: isActive ? '#FFFFFF' : '#A1A1B3',
                     marginBottom: '18px',
                     transition: 'background 280ms, border-color 280ms, color 280ms',
                   }}>
@@ -763,7 +763,7 @@ function ScheduleCta({ mobile }) {
                   </div>
                   <div style={{
                     fontSize: '12px',
-                    color: isActive ? '#E7C8FF' : '#A3A3A3',
+                    color: isActive ? '#FFFFFF' : '#A3A3A3',
                     letterSpacing: '0.02em',
                     fontFamily: "'JetBrains Mono', monospace",
                     transition: 'color 280ms',
@@ -784,10 +784,10 @@ function ScheduleCta({ mobile }) {
             disabled={!selected}
             style={{
               background: selected
-                ? 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%)'
-                : 'rgba(255,255,255,0.2)',
+                ? '#000000'
+                : 'rgba(255,255,255,0.06)',
               color: selected ? '#FFFFFF' : '#A3A3A3',
-              border: 'none',
+              border: selected ? '1px solid rgba(255,255,255,0.3)' : '1px solid rgba(255,255,255,0.12)',
               cursor: selected ? 'pointer' : 'not-allowed',
               padding: mobile ? '18px 32px' : '20px 44px',
               borderRadius: '14px',
@@ -797,21 +797,21 @@ function ScheduleCta({ mobile }) {
               fontFamily: 'inherit',
               display: 'inline-flex', alignItems: 'center', gap: '12px',
               boxShadow: selected
-                ? '0 12px 40px rgba(255,255,255,0.25), 0 0 24px rgba(163,163,163,0.15)'
+                ? '0 12px 40px rgba(0,0,0,0.5)'
                 : 'none',
-              transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1), background 300ms, color 300ms',
+              transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms cubic-bezier(0.16,1,0.3,1), border-color 300ms',
             }}
             onMouseEnter={e => {
               if (!selected) return;
               e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 18px 56px rgba(255,255,255,0.5), 0 0 40px rgba(163,163,163,0.3)';
-              e.currentTarget.style.background = 'linear-gradient(135deg, #7440FF 0%, #A070FF 100%)';
+              e.currentTarget.style.boxShadow = '0 18px 56px rgba(0,0,0,0.6)';
+              e.currentTarget.style.borderColor = '#FFFFFF';
             }}
             onMouseLeave={e => {
               if (!selected) return;
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 12px 40px rgba(255,255,255,0.25), 0 0 24px rgba(163,163,163,0.15)';
-              e.currentTarget.style.background = 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%)';
+              e.currentTarget.style.boxShadow = '0 12px 40px rgba(0,0,0,0.5)';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
             }}
           >
             Pick my package
@@ -861,7 +861,7 @@ function ScheduleContent({ onSelect } = {}) {
             lineHeight: 1.02, color: '#FFFFFF', margin: '0 0 24px',
           }}>
             Prepare before<br/>
-            <span style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 55%, #E7C8FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>the drop.</span>
+            <span style={{ background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>the drop.</span>
           </h1>
           <p style={{ color: '#A1A1B3', fontSize: mobile ? '15px' : '18px', letterSpacing: '-0.01em', lineHeight: 1.6, maxWidth: '620px', margin: '0 auto' }}>
             Schedule a campaign ahead of your release. When the track drops, the ads are already live — capturing the window that matters most.

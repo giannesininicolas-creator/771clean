@@ -1,4 +1,3 @@
-
 function FloatingInput({ label, value, onChange, type = 'text', prefix, placeholder }) {
   const [focused, setFocused] = React.useState(false);
   const lifted = focused || value.length > 0;
@@ -123,13 +122,14 @@ function Booking({ artist, tier, onDone }) {
           {errors.startDate && <p style={{ color: '#EF4444', fontSize: '12px', marginTop: '-8px', marginBottom: '12px' }}>{errors.startDate}</p>}
           <button type="submit" disabled={loading} style={{
             width: '100%', height: '58px', marginTop: '12px',
-            background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 100%)',
-            border: 'none', borderRadius: '14px',
+            background: '#000000',
+            border: '1px solid rgba(255,255,255,0.4)',
+            borderRadius: '14px',
             color: '#FFFFFF', fontSize: '15px', fontWeight: 700,
             cursor: loading ? 'not-allowed' : 'pointer', letterSpacing: '-0.01em',
             fontFamily: "'Syne', sans-serif", opacity: loading ? 0.7 : 1,
-            transition: 'opacity 200ms, box-shadow 200ms',
-            boxShadow: loading ? 'none' : '0 8px 30px rgba(255,255,255,0.25)',
+            transition: 'opacity 200ms, box-shadow 200ms, border-color 200ms',
+            boxShadow: loading ? 'none' : '0 8px 30px rgba(0,0,0,0.5)',
           }}>
             {loading ? 'Processing...' : `Book campaign — $${tier?.price}`}
           </button>

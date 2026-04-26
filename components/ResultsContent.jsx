@@ -150,7 +150,7 @@ function ArtistCaseCard({ c, i, featured, mobile }) {
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: mobile ? 14 : 16 }}>
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 6,
-          color: '#E7C8FF', fontSize: 10, fontWeight: 600,
+          color: '#FFFFFF', fontSize: 10, fontWeight: 600,
           fontFamily: "'JetBrains Mono', monospace", letterSpacing: '0.02em',
           background: 'rgba(163,163,163,0.08)',
           border: '1px solid rgba(163,163,163,0.18)',
@@ -235,7 +235,7 @@ function ResultsContent({ onSelect } = {}) {
             color: '#FFFFFF', margin: '0 0 24px',
           }}>
             Numbers moved.<br/>
-            <span style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 55%, #E7C8FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Artists noticed.</span>
+            <span style={{ background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Artists noticed.</span>
           </h1>
           <p style={{ color: '#A1A1B3', fontSize: mobile ? 15 : 18, letterSpacing: '-0.01em', lineHeight: 1.6, maxWidth: 600, margin: '0 auto' }}>
             Real campaigns, real streams, real algorithmic lift. Here's what artists who ran campaigns with us have to say — and the outcomes behind their words.

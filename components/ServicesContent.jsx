@@ -110,7 +110,7 @@ function ServiceStep({ n, title, body, points, mobile, side = 'left', accent, ch
               display: 'flex', flexDirection: 'column', gap: '8px',
             }}>
               {points.map(p => (
-                <li key={p} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#E7C8FF', fontSize: '13px', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '-0.01em' }}>
+                <li key={p} style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#FFFFFF', fontSize: '13px', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '-0.01em' }}>
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#A3A3A3', flexShrink: 0 }} />
                   {p}
                 </li>
@@ -400,7 +400,7 @@ function ServicesContent({ onSelect } = {}) {
             lineHeight: 1.02, color: '#FFFFFF', margin: '0 0 24px',
           }}>
             From your Spotify link<br/>
-            <span style={{ background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 55%, #E7C8FF 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>to the algorithm.</span>
+            <span style={{ background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>to the algorithm.</span>
           </h1>
           <p style={{ color: '#A1A1B3', fontSize: mobile ? '15px' : '18px', letterSpacing: '-0.01em', lineHeight: 1.6, maxWidth: '620px', margin: '0 auto' }}>
             Five clear steps. One clean handoff. Here's exactly what happens once you book a campaign with us.
@@ -476,7 +476,7 @@ function ServicesContent({ onSelect } = {}) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', background: 'rgba(255,255,255,0.08)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.15)' }}>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#A3A3A3" strokeWidth="1.2"/><path d="M7 4v3l2 1.5" stroke="#A3A3A3" strokeWidth="1.2" strokeLinecap="round"/></svg>
-              <span style={{ color: '#E7C8FF', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace" }}>Ad clicked</span>
+              <span style={{ color: '#FFFFFF', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace" }}>Ad clicked</span>
               <span style={{ marginLeft: 'auto', color: '#A3A3A3', fontSize: '10px', fontFamily: "'JetBrains Mono', monospace" }}>0.0s</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 12px', background: 'rgba(29,185,84,0.08)', borderRadius: '8px', border: '1px solid rgba(29,185,84,0.2)' }}>

@@ -1,4 +1,3 @@
-
 /**
  * TrackDetails — shown after user picks a track OR an artist from the search.
  *
@@ -124,7 +123,7 @@ function TrackDetails({ selection, onReset, onContinue }) {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     boxShadow: '0 0 60px rgba(163,163,163,0.12)',
                   }}>
-                    <span style={{ color: '#E7C8FF', fontSize: '64px', fontWeight: 800, letterSpacing: '-0.04em' }}>
+                    <span style={{ color: '#FFFFFF', fontSize: '64px', fontWeight: 800, letterSpacing: '-0.04em' }}>
                       {(selection.artist || selection.name)?.slice(0, 2).toUpperCase()}
                     </span>
                   </div>
@@ -199,17 +198,19 @@ function TrackDetails({ selection, onReset, onContinue }) {
 
             <div style={{ display: 'flex', gap: '12px', flexDirection: mobile ? 'column' : 'row' }}>
               <button onClick={onContinue} style={{
-                background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+                background: '#000000',
                 color: '#FFFFFF', padding: '16px 32px', borderRadius: '12px',
-                fontSize: '14px', fontWeight: 700, border: 'none', cursor: 'pointer',
+                fontSize: '14px', fontWeight: 700,
+                border: '1px solid rgba(255,255,255,0.4)',
+                cursor: 'pointer',
                 letterSpacing: '-0.01em', fontFamily: 'inherit',
-                transition: 'transform 300ms, box-shadow 300ms',
-                boxShadow: '0 8px 24px rgba(255,255,255,0.25)',
+                transition: 'transform 300ms, box-shadow 300ms, border-color 300ms',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
                 display: 'inline-flex', alignItems: 'center', gap: '10px',
                 justifyContent: 'center',
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 32px rgba(255,255,255,0.25)'; }}
-              onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(255,255,255,0.25)'; }}
+              onMouseEnter={e => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 32px rgba(0,0,0,0.5), 0 0 16px rgba(255,255,255,0.1)'; e.currentTarget.style.borderColor='#FFFFFF'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(0,0,0,0.4)'; e.currentTarget.style.borderColor='rgba(255,255,255,0.4)'; }}
               >
                 Continue — pick a campaign
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

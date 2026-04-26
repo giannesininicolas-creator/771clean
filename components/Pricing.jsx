@@ -115,7 +115,8 @@ function PricingCard({ tier, selected, onSelect, mobile, stripeUrl }) {
         <>
           <div style={{
             position: 'absolute', top: '-1px', left: '50%', transform: 'translateX(-50%)',
-            background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+            background: '#000000',
+            border: '1px solid rgba(255,255,255,0.4)',
             borderRadius: '0 0 10px 10px', padding: '5px 16px',
             fontSize: '10px', fontWeight: 700, color: '#FFFFFF',
             letterSpacing: '0.1em', textTransform: 'uppercase',
@@ -137,7 +138,7 @@ function PricingCard({ tier, selected, onSelect, mobile, stripeUrl }) {
       </div>
 
       <div style={{ marginBottom: '6px', display: 'flex', alignItems: 'flex-end', gap: '2px', lineHeight: 1 }}>
-        <span style={{ color: tier.featured ? '#E7C8FF' : '#A1A1B3', fontSize: '20px', fontWeight: 400, marginBottom: '8px' }}>$</span>
+        <span style={{ color: tier.featured ? '#FFFFFF' : '#A1A1B3', fontSize: '20px', fontWeight: 400, marginBottom: '8px' }}>$</span>
         <span style={{
           fontSize: 'clamp(52px, 6vw, 68px)', fontWeight: 800,
           color: '#FFFFFF', letterSpacing: '-0.045em', lineHeight: 1,
@@ -146,7 +147,7 @@ function PricingCard({ tier, selected, onSelect, mobile, stripeUrl }) {
 
       {/* Per-day equivalent */}
       <div style={{
-        color: tier.featured ? 'rgba(231,200,255,0.75)' : '#A3A3A3',
+        color: tier.featured ? 'rgba(255,255,255,0.75)' : '#A3A3A3',
         fontSize: '12px', fontWeight: 500,
         fontFamily: "'JetBrains Mono', monospace",
         letterSpacing: '-0.01em',
@@ -178,16 +179,35 @@ function PricingCard({ tier, selected, onSelect, mobile, stripeUrl }) {
       <button
         style={{
           width: '100%', height: '50px', borderRadius: '12px',
-          background: tier.featured
-            ? active ? 'linear-gradient(135deg, #FFFFFF, #A3A3A3)' : 'linear-gradient(135deg, #FFFFFF, #A3A3A3)'
-            : active ? 'rgba(255,255,255,0.12)' : 'transparent',
-          border: tier.featured ? 'none' : `1px solid ${active ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.08)'}`,
-          color: '#FFFFFF', fontSize: '14px', fontWeight: 700,
+          background: '#000000',
+          border: tier.featured
+            ? '1px solid rgba(255,255,255,0.5)'
+            : `1px solid ${active ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.18)'}`,
+          color: '#FFFFFF',
+          fontSize: '14px', fontWeight: 700,
           letterSpacing: '-0.01em', cursor: 'pointer',
-          transition: 'background 250ms, box-shadow 250ms',
+          transition: 'border-color 250ms, box-shadow 250ms, transform 250ms',
           fontFamily: 'inherit',
-          boxShadow: tier.featured && active ? '0 8px 24px rgba(255,255,255,0.3)' : 'none',
+          boxShadow: tier.featured
+            ? '0 8px 24px rgba(0,0,0,0.5), 0 0 24px rgba(255,255,255,0.08)'
+            : '0 4px 16px rgba(0,0,0,0.3)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+        }}
+        onMouseEnter={e => {
+          e.currentTarget.style.transform = 'translateY(-1px)';
+          e.currentTarget.style.borderColor = '#FFFFFF';
+          e.currentTarget.style.boxShadow = tier.featured
+            ? '0 12px 32px rgba(0,0,0,0.6), 0 0 32px rgba(255,255,255,0.15)'
+            : '0 8px 24px rgba(0,0,0,0.5), 0 0 16px rgba(255,255,255,0.08)';
+        }}
+        onMouseLeave={e => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.borderColor = tier.featured
+            ? 'rgba(255,255,255,0.5)'
+            : (active ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.18)');
+          e.currentTarget.style.boxShadow = tier.featured
+            ? '0 8px 24px rgba(0,0,0,0.5), 0 0 24px rgba(255,255,255,0.08)'
+            : '0 4px 16px rgba(0,0,0,0.3)';
         }}
         onClick={goToStripe}
       >
@@ -243,7 +263,7 @@ function CustomPack({ mobile, stripeUrl }) {
           style={{
             background: hovered
               ? 'linear-gradient(135deg, rgba(28,16,40,0.95) 0%, rgba(46,24,70,0.85) 50%, rgba(11,11,18,0.95) 100%)'
-              : 'linear-gradient(135deg, rgba(22,14,36,0.9) 0%, rgba(32,18,52,0.75) 50%, rgba(11,11,18,0.9) 100%)',
+              : 'linear-gradient(135deg, rgba(36,36,36,0.9) 0%, rgba(28,28,28,0.75) 50%, rgba(11,11,18,0.9) 100%)',
             border: hovered
               ? '1px solid rgba(163,163,163,0.35)'
               : '1px solid rgba(163,163,163,0.18)',
@@ -295,7 +315,7 @@ function CustomPack({ mobile, stripeUrl }) {
                 boxShadow: '0 0 8px #A3A3A3',
               }} />
               <span style={{
-                color: '#E7C8FF', fontSize: '10px', fontWeight: 700,
+                color: '#FFFFFF', fontSize: '10px', fontWeight: 700,
                 letterSpacing: '0.14em', textTransform: 'uppercase',
                 fontFamily: "'JetBrains Mono', monospace",
               }}>
@@ -308,7 +328,7 @@ function CustomPack({ mobile, stripeUrl }) {
               fontWeight: 800, letterSpacing: '-0.035em',
               lineHeight: 1.05,
               margin: '0 0 10px',
-              background: 'linear-gradient(135deg, #FFFFFF 0%, #E7C8FF 60%, #A3A3A3 120%)',
+              background: 'linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 60%, #A3A3A3 120%)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>
               Write your own rules.
@@ -319,7 +339,7 @@ function CustomPack({ mobile, stripeUrl }) {
               lineHeight: 1.55, letterSpacing: '-0.005em',
               margin: 0, maxWidth: '560px',
             }}>
-              Custom spend from <span style={{ color: '#E7C8FF', fontWeight: 600 }}>$300+</span>. Bigger budget, bigger markets, full creative control — a campaign built around the scale you want.
+              Custom spend from <span style={{ color: '#FFFFFF', fontWeight: 600 }}>$300+</span>. Bigger budget, bigger markets, full creative control — a campaign built around the scale you want.
             </p>
           </div>
 
@@ -328,11 +348,10 @@ function CustomPack({ mobile, stripeUrl }) {
             <button
               onClick={goToStripe}
               style={{
-                background: hovered
-                  ? 'linear-gradient(135deg, #FFFFFF, #A3A3A3)'
-                  : 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+                background: '#000000',
                 color: '#FFFFFF',
-                border: 'none', cursor: 'pointer',
+                border: '1px solid rgba(255,255,255,0.4)',
+                cursor: 'pointer',
                 padding: mobile ? '15px 28px' : '16px 32px',
                 borderRadius: '12px',
                 fontSize: mobile ? '14px' : '15px',
@@ -342,10 +361,12 @@ function CustomPack({ mobile, stripeUrl }) {
                 width: mobile ? '100%' : 'auto',
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
                 boxShadow: hovered
-                  ? '0 16px 44px rgba(255,255,255,0.45), 0 0 32px rgba(163,163,163,0.25)'
-                  : '0 10px 32px rgba(255,255,255,0.3)',
-                transition: 'background 300ms, box-shadow 300ms, transform 250ms',
+                  ? '0 16px 44px rgba(0,0,0,0.6), 0 0 32px rgba(255,255,255,0.15)'
+                  : '0 10px 32px rgba(0,0,0,0.4)',
+                transition: 'border-color 300ms, box-shadow 300ms, transform 250ms',
                 whiteSpace: 'nowrap',
+                transform: hovered ? 'translateY(-2px)' : 'translateY(0)',
+                borderColor: hovered ? '#FFFFFF' : 'rgba(255,255,255,0.4)',
               }}
             >
               Launch a custom pack
@@ -391,10 +412,11 @@ function Pricing({ selectedTier, onSelectTier, onContinue, variant = 'standard' 
               {/* Calendar icon */}
               <div style={{
                 width: '20px', height: '20px', borderRadius: '50%',
-                background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+                background: '#000000',
+                border: '1px solid rgba(255,255,255,0.5)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
-                boxShadow: '0 0 12px rgba(163,163,163,0.5)',
+                boxShadow: '0 0 12px rgba(255,255,255,0.15)',
               }}>
                 <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
                   <rect x="2" y="3" width="8" height="7" rx="1" stroke="#FFFFFF" strokeWidth="1.2"/>
@@ -402,7 +424,7 @@ function Pricing({ selectedTier, onSelectTier, onContinue, variant = 'standard' 
                 </svg>
               </div>
               <span style={{
-                color: '#E7C8FF', fontSize: '11px', fontWeight: 700,
+                color: '#FFFFFF', fontSize: '11px', fontWeight: 700,
                 letterSpacing: '0.12em', textTransform: 'uppercase',
                 fontFamily: "'JetBrains Mono', monospace",
               }}>
@@ -460,17 +482,26 @@ function Pricing({ selectedTier, onSelectTier, onContinue, variant = 'standard' 
         <FadeIn>
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
             <button onClick={goToStripe} style={{
-              background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+              background: '#000000',
               color: '#FFFFFF', padding: '16px 52px', borderRadius: '12px',
-              fontSize: '15px', fontWeight: 700, border: 'none',
+              fontSize: '15px', fontWeight: 700,
+              border: '1px solid rgba(255,255,255,0.4)',
               cursor: 'pointer', letterSpacing: '-0.01em',
-              transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms',
+              transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms, border-color 300ms',
               fontFamily: 'inherit',
-              boxShadow: '0 8px 30px rgba(255,255,255,0.25)',
+              boxShadow: '0 8px 30px rgba(0,0,0,0.4)',
               width: mobile ? '100%' : 'auto',
             }}
-            onMouseEnter={e => { e.currentTarget.style.transform='translateY(-3px)'; e.currentTarget.style.boxShadow='0 16px 40px rgba(255,255,255,0.25)'; }}
-            onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 30px rgba(255,255,255,0.25)'; }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform='translateY(-3px)';
+              e.currentTarget.style.boxShadow='0 16px 40px rgba(0,0,0,0.6), 0 0 24px rgba(255,255,255,0.12)';
+              e.currentTarget.style.borderColor = '#FFFFFF';
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform='translateY(0)';
+              e.currentTarget.style.boxShadow='0 8px 30px rgba(0,0,0,0.4)';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)';
+            }}
             >
               {isSchedule ? `Schedule ${selectedTier.name} — $${selectedTier.price}` : `Continue with ${selectedTier.name} — $${selectedTier.price}`}
             </button>

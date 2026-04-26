@@ -8,6 +8,7 @@
 const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }) => {
   const w = useWindowWidth();
   const mobile = w < 768;
+  // "The Winning Strategy" + "Schedule" + "Legal" make the nav dense — collapse earlier on narrow desktops
   const compact = w < 1200 && !mobile;
   const scrolled = (scrollY || 0) > 40;
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -35,6 +36,7 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
         borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : '1px solid transparent',
         transition: 'background 500ms cubic-bezier(0.16,1,0.3,1), border-color 500ms',
       }}>
+        {/* Logo + wordmark — both link home */}
         <a href="index.html" style={{
           display: 'flex', alignItems: 'center', gap: '10px',
           textDecoration: 'none', cursor: 'pointer',
@@ -87,27 +89,29 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               </a>
             ))}
             <a href={getStartedHref} style={{
-              background: '#FFFFFF',
-              color: '#000000',
+              background: '#000000',
+              color: '#FFFFFF',
               padding: '9px 22px',
               borderRadius: '10px',
               fontSize: '13px',
               fontWeight: 700,
               textDecoration: 'none',
-              transition: 'box-shadow 200ms',
+              transition: 'border-color 200ms, box-shadow 200ms',
               letterSpacing: '-0.015em',
-              boxShadow: '0 0 20px rgba(255,255,255,0)',
+              boxShadow: '0 0 20px rgba(0,0,0,0)',
               whiteSpace: 'nowrap',
               display: 'inline-block',
               lineHeight: 1.4,
+              border: '1px solid rgba(255,255,255,0.4)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.4)'; }}
-            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(255,255,255,0)'; }}
-            ><span style={{ color: '#000000' }}>Get started</span></a>
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.15)'; e.currentTarget.style.borderColor = '#FFFFFF'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(0,0,0,0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)'; }}
+            ><span style={{ color: '#FFFFFF' }}>Get started</span></a>
           </div>
         )}
       </nav>
 
+      {/* Mobile menu */}
       {mobile && menuOpen && (
         <div style={{
           position: 'fixed', top: '64px', left: 0, right: 0, zIndex: 99,
@@ -128,8 +132,8 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               }}>{item.label}</a>
           ))}
           <a href={getStartedHref} onClick={() => setMenuOpen(false)} style={{
-            background: '#FFFFFF',
-            color: '#000000',
+            background: '#000000',
+            color: '#FFFFFF',
             padding: '14px',
             borderRadius: '10px',
             marginTop: '12px',
@@ -139,7 +143,8 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
             textAlign: 'center',
             letterSpacing: '-0.015em',
             display: 'block',
-          }}><span style={{ color: '#000000' }}>Get started</span></a>
+            border: '1px solid rgba(255,255,255,0.4)',
+          }}><span style={{ color: '#FFFFFF' }}>Get started</span></a>
         </div>
       )}
     </>

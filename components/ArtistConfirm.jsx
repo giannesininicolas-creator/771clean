@@ -1,4 +1,3 @@
-
 function ArtistConfirm({ artist: track, onConfirm, onReset }) {
   const w = useWindowWidth();
   const mobile = w < 768;
@@ -50,7 +49,7 @@ function ArtistConfirm({ artist: track, onConfirm, onReset }) {
           {track.artwork
             ? <img src={track.artwork} alt={track.name} style={{ width: mobile ? '180px' : '220px', height: mobile ? '180px' : '220px', borderRadius: '16px', objectFit: 'cover', display: 'block', boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 0 60px rgba(163,163,163,0.15), 0 24px 60px rgba(0,0,0,0.5)' }} />
             : <div style={{ width: mobile ? '180px' : '220px', height: mobile ? '180px' : '220px', borderRadius: '16px', background: 'linear-gradient(135deg, rgba(255,255,255,0.4), rgba(163,163,163,0.2))', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 60px rgba(163,163,163,0.12)' }}>
-                <span style={{ color: '#E7C8FF', fontSize: '48px', fontWeight: 800, letterSpacing: '-0.04em' }}>{track.artist?.slice(0,2).toUpperCase()}</span>
+                <span style={{ color: '#FFFFFF', fontSize: '48px', fontWeight: 800, letterSpacing: '-0.04em' }}>{track.artist?.slice(0,2).toUpperCase()}</span>
               </div>
           }
         </div>
@@ -110,15 +109,17 @@ function ArtistConfirm({ artist: track, onConfirm, onReset }) {
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexDirection: mobile ? 'column' : 'row' }}>
           <button onClick={onConfirm} style={{
-            background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+            background: '#000000',
             color: '#FFFFFF', padding: '15px 34px', borderRadius: '12px',
-            fontSize: '14px', fontWeight: 700, border: 'none', cursor: 'pointer',
+            fontSize: '14px', fontWeight: 700,
+            border: '1px solid rgba(255,255,255,0.4)',
+            cursor: 'pointer',
             letterSpacing: '-0.01em', fontFamily: 'inherit',
-            transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms',
-            boxShadow: '0 8px 24px rgba(255,255,255,0.25)', flex: mobile ? 1 : 'none',
+            transition: 'transform 300ms cubic-bezier(0.16,1,0.3,1), box-shadow 300ms, border-color 300ms',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.4)', flex: mobile ? 1 : 'none',
           }}
-          onMouseEnter={e => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 32px rgba(255,255,255,0.25)'; }}
-          onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(255,255,255,0.25)'; }}
+          onMouseEnter={e => { e.currentTarget.style.transform='translateY(-2px)'; e.currentTarget.style.boxShadow='0 16px 32px rgba(0,0,0,0.5), 0 0 16px rgba(255,255,255,0.1)'; e.currentTarget.style.borderColor='#FFFFFF'; }}
+          onMouseLeave={e => { e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='0 8px 24px rgba(0,0,0,0.4)'; e.currentTarget.style.borderColor='rgba(255,255,255,0.4)'; }}
           >Yes, continue with this track</button>
           <button onClick={onReset} style={{
             background: 'transparent', color: '#A1A1B3', padding: '15px 34px',
