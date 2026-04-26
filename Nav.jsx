@@ -89,17 +89,23 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               </a>
             ))}
             <a href={getStartedHref} style={{
-              background: '#FFFFFF', color: '#000000',
-              padding: '9px 22px', borderRadius: '10px',
-              fontSize: '13px', fontWeight: 600, textDecoration: 'none',
-              transition: 'background 200ms, box-shadow 200ms',
+              background: '#FFFFFF',
+              color: '#000000',
+              padding: '9px 22px',
+              borderRadius: '10px',
+              fontSize: '13px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              transition: 'box-shadow 200ms',
               letterSpacing: '-0.015em',
               boxShadow: '0 0 20px rgba(255,255,255,0)',
               whiteSpace: 'nowrap',
+              display: 'inline-block',
+              lineHeight: 1.4,
             }}
-            onMouseEnter={e => { e.target.style.background = '#FFFFFF'; e.target.style.boxShadow = '0 0 24px rgba(255,255,255,0.4)'; }}
-            onMouseLeave={e => { e.target.style.background = '#FFFFFF'; e.target.style.boxShadow = '0 0 20px rgba(255,255,255,0)'; }}
-            >Get started</a>
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.4)'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(255,255,255,0)'; }}
+            ><span style={{ color: '#000000' }}>Get started</span></a>
           </div>
         )}
       </nav>
@@ -125,11 +131,18 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               }}>{item.label}</a>
           ))}
           <a href={getStartedHref} onClick={() => setMenuOpen(false)} style={{
-            background: '#FFFFFF', color: '#000000',
-            padding: '14px', borderRadius: '10px', marginTop: '12px',
-            fontSize: '14px', fontWeight: 600, textDecoration: 'none',
-            textAlign: 'center', letterSpacing: '-0.015em',
-          }}>Get started</a>
+            background: '#FFFFFF',
+            color: '#000000',
+            padding: '14px',
+            borderRadius: '10px',
+            marginTop: '12px',
+            fontSize: '14px',
+            fontWeight: 700,
+            textDecoration: 'none',
+            textAlign: 'center',
+            letterSpacing: '-0.015em',
+            display: 'block',
+          }}><span style={{ color: '#000000' }}>Get started</span></a>
         </div>
       )}
     </>
