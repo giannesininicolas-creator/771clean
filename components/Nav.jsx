@@ -41,4 +41,109 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
         }}>
           <img src="https://aesthetics-media.b-cdn.net/ChatGPT%20Image%2026%20avr.%202026%2C%2013_35_50.png" alt="771Agency"
             style={{ width: '30px', height: '30px', objectFit: 'contain', transition: 'transform 300ms' }}
-            onMouse
+            onMouseEnter={e => e.target.style.transform = 'scale(1.06)'}
+            onMouseLeave={e => e.target.style.transform = 'scale(1)'}
+          />
+          <span style={{
+            color: '#FFFFFF', fontSize: '14px', fontWeight: 700,
+            letterSpacing: '-0.025em',
+          }}>
+            771Agency
+          </span>
+        </a>
+
+        {mobile ? (
+          <button onClick={() => setMenuOpen(o => !o)} style={{
+            background: 'transparent', border: 'none', cursor: 'pointer',
+            color: '#A1A1B3', padding: '8px',
+          }}>
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              {menuOpen
+                ? <path d="M5 5l12 12M17 5L5 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                : <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              }
+            </svg>
+          </button>
+        ) : (
+          <div style={{ display: 'flex', alignItems: 'center', gap: compact ? '20px' : '32px' }}>
+            {NAV_ITEMS.map(item => (
+              <a key={item.id} href={item.href} style={{
+                color: linkColor(item.id), fontSize: '13px', fontWeight: 500,
+                textDecoration: 'none', letterSpacing: '-0.01em',
+                transition: 'color 200ms',
+                position: 'relative',
+                whiteSpace: 'nowrap',
+              }}
+              onMouseEnter={e => e.target.style.color = '#FFFFFF'}
+              onMouseLeave={e => e.target.style.color = linkColor(item.id)}
+              >
+                {item.label}
+                {active === item.id && (
+                  <span style={{
+                    position: 'absolute', left: 0, right: 0, bottom: '-8px', height: '1px',
+                    background: 'linear-gradient(90deg, transparent, #A3A3A3, transparent)',
+                  }} />
+                )}
+              </a>
+            ))}
+            <a href={getStartedHref} style={{
+              background: '#FFFFFF',
+              color: '#000000',
+              padding: '9px 22px',
+              borderRadius: '10px',
+              fontSize: '13px',
+              fontWeight: 700,
+              textDecoration: 'none',
+              transition: 'box-shadow 200ms',
+              letterSpacing: '-0.015em',
+              boxShadow: '0 0 20px rgba(255,255,255,0)',
+              whiteSpace: 'nowrap',
+              display: 'inline-block',
+              lineHeight: 1.4,
+            }}
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.4)'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(255,255,255,0)'; }}
+            ><span style={{ color: '#000000' }}>Get started</span></a>
+          </div>
+        )}
+      </nav>
+
+      {mobile && menuOpen && (
+        <div style={{
+          position: 'fixed', top: '64px', left: 0, right: 0, zIndex: 99,
+          background: 'rgba(5,5,8,0.97)', backdropFilter: 'blur(20px)',
+          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          padding: '24px 20px',
+          display: 'flex', flexDirection: 'column', gap: '4px',
+        }}>
+          {NAV_ITEMS.map(item => (
+            <a key={item.id} href={item.href}
+              onClick={() => setMenuOpen(false)}
+              style={{
+                color: active === item.id ? '#FFFFFF' : '#A1A1B3',
+                fontSize: '16px', fontWeight: 500,
+                textDecoration: 'none', letterSpacing: '-0.015em',
+                padding: '14px 0',
+                borderBottom: '1px solid rgba(255,255,255,0.04)',
+              }}>{item.label}</a>
+          ))}
+          <a href={getStartedHref} onClick={() => setMenuOpen(false)} style={{
+            background: '#FFFFFF',
+            color: '#000000',
+            padding: '14px',
+            borderRadius: '10px',
+            marginTop: '12px',
+            fontSize: '14px',
+            fontWeight: 700,
+            textDecoration: 'none',
+            textAlign: 'center',
+            letterSpacing: '-0.015em',
+            display: 'block',
+          }}><span style={{ color: '#000000' }}>Get started</span></a>
+        </div>
+      )}
+    </>
+  );
+};
+
+Object.assign(window, { Nav });
