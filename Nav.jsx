@@ -89,23 +89,24 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               </a>
             ))}
             <a href={getStartedHref} style={{
-              background: '#FFFFFF',
-              color: '#000000',
+              background: '#000000',
+              color: '#FFFFFF',
               padding: '9px 22px',
               borderRadius: '10px',
               fontSize: '13px',
               fontWeight: 700,
               textDecoration: 'none',
-              transition: 'box-shadow 200ms',
+              transition: 'border-color 200ms, box-shadow 200ms',
               letterSpacing: '-0.015em',
-              boxShadow: '0 0 20px rgba(255,255,255,0)',
+              boxShadow: '0 0 20px rgba(0,0,0,0)',
               whiteSpace: 'nowrap',
               display: 'inline-block',
               lineHeight: 1.4,
+              border: '1px solid rgba(255,255,255,0.4)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.4)'; }}
-            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(255,255,255,0)'; }}
-            ><span style={{ color: '#000000' }}>Get started</span></a>
+            onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 0 24px rgba(255,255,255,0.15)'; e.currentTarget.style.borderColor = '#FFFFFF'; }}
+            onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 0 20px rgba(0,0,0,0)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)'; }}
+            ><span style={{ color: '#FFFFFF' }}>Get started</span></a>
           </div>
         )}
       </nav>
@@ -131,8 +132,8 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
               }}>{item.label}</a>
           ))}
           <a href={getStartedHref} onClick={() => setMenuOpen(false)} style={{
-            background: '#FFFFFF',
-            color: '#000000',
+            background: '#000000',
+            color: '#FFFFFF',
             padding: '14px',
             borderRadius: '10px',
             marginTop: '12px',
@@ -142,7 +143,8 @@ const Nav = ({ scrollY, getStartedHref = 'index.html#pricing', active = 'home' }
             textAlign: 'center',
             letterSpacing: '-0.015em',
             display: 'block',
-          }}><span style={{ color: '#000000' }}>Get started</span></a>
+            border: '1px solid rgba(255,255,255,0.4)',
+          }}><span style={{ color: '#FFFFFF' }}>Get started</span></a>
         </div>
       )}
     </>

@@ -112,7 +112,7 @@ function ComparisonSection({ mobile }) {
             }}>
               Stop chasing playlists.<br/>
               <span style={{
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #A3A3A3 55%, #E7C8FF 100%)',
+                background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)',
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
                 whiteSpace: 'nowrap',
               }}>Start feeding the algorithm.</span>
@@ -183,12 +183,13 @@ function ComparisonSection({ mobile }) {
               }} />
               <div style={{
                 width: '56px', height: '56px', borderRadius: '50%',
-                background: 'linear-gradient(135deg, #FFFFFF, #A3A3A3)',
+                background: '#000000',
+                border: '1px solid rgba(255,255,255,0.3)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 margin: '16px 0',
                 color: '#FFFFFF', fontSize: '13px', fontWeight: 800,
                 letterSpacing: '0.1em',
-                boxShadow: '0 0 40px rgba(163,163,163,0.3)',
+                boxShadow: '0 0 40px rgba(0,0,0,0.4)',
                 fontFamily: "'JetBrains Mono', monospace",
               }}>VS</div>
               <div style={{
@@ -230,7 +231,7 @@ function ComparisonSection({ mobile }) {
               <h3 style={{
                 fontSize: mobile ? '22px' : '28px', fontWeight: 800,
                 letterSpacing: '-0.03em', margin: '0 0 8px', lineHeight: 1.1,
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #E7C8FF 100%)',
+                background: 'linear-gradient(135deg, #F5F5F5 0%, #FFFFFF 15%, #C0C0C0 35%, #E8E8E8 50%, #A3A3A3 70%, #FFFFFF 90%, #D4D4D4 100%)',
                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
               }}>
                 Meta Ads → Spotify
@@ -245,7 +246,7 @@ function ComparisonSection({ mobile }) {
                       <circle cx="9" cy="9" r="9" fill="rgba(163,163,163,0.15)"/>
                       <path d="M5.5 9l2.5 2.5 5-5.5" stroke="#A3A3A3" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
-                    <span style={{ color: '#E7C8FF', fontSize: '14px', lineHeight: 1.55, letterSpacing: '-0.01em', fontWeight: 500 }}>{p}</span>
+                    <span style={{ color: '#FFFFFF', fontSize: '14px', lineHeight: 1.55, letterSpacing: '-0.01em', fontWeight: 500 }}>{p}</span>
                   </li>
                 ))}
               </ul>
@@ -499,7 +500,7 @@ function Sections({ hideHowItWorks = false } = {}) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
                 <span style={{
                   fontSize: mobile ? '11px' : '13px',
-                  color: m.top ? '#E7C8FF' : '#A1A1B3',
+                  color: m.top ? '#FFFFFF' : '#A1A1B3',
                   fontFamily: "'JetBrains Mono', monospace",
                   fontWeight: m.top ? 600 : 500,
                 }}>{m.metric}</span>
